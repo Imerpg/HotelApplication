@@ -19,17 +19,17 @@ public class Reservation(string username, Room room, DateTime checkIn, DateTime 
     /// <summary>
     /// Gets the check-in date of the reservation.
     /// </summary>
-    public DateTime CheckIn { get; } = checkIn;
+    public DateTime StartDate { get; } = checkIn;
 
     /// <summary>
     /// Gets the check-out date of the reservation.
     /// </summary>
-    public DateTime CheckOut { get; } = checkOut;
+    public DateTime EndDate { get; } = checkOut;
 
     /// <summary>
     /// Gets the duration of the stay.
     /// </summary>
-    public TimeSpan CheckInTime => CheckOut.Subtract(CheckIn);
+    public TimeSpan CheckInTime => EndDate.Subtract(StartDate);
 
     /// <summary>
     /// Gets the reserved room.
@@ -51,6 +51,6 @@ public class Reservation(string username, Room room, DateTime checkIn, DateTime 
             return false;
         }
 
-        return reservation.CheckIn < CheckOut || reservation.CheckOut < CheckIn;
+        return reservation.StartDate < EndDate || reservation.EndDate < StartDate;
     }
 }

@@ -3,6 +3,7 @@ using System.Data;
 using System.Windows;
 using HotelApplication.Exceptions;
 using HotelApplication.Models;
+using HotelApplication.ViewModels;
 
 namespace HotelApplication;
 
@@ -13,29 +14,11 @@ public partial class App : Application
 {
     protected override void OnStartup(StartupEventArgs e)
     {
-        Hotel hotel = new Hotel("ImerRoom");
-
-        try
+        MainWindow mainWindow = new MainWindow()
         {
-            hotel.AddReservation(new Reservation(
-                "Rémi",
-                new Room(5, 25),
-                new DateTime(2000, 1, 1),
-                new DateTime(2000, 1, 2)));
-
-            hotel.AddReservation(new Reservation(
-                "Rémi",
-                new Room(5, 25),
-                new DateTime(2000, 1, 2),
-                new DateTime(2000, 1, 4)));
-        }
-        catch (ReservationConflictException reservationConflictException)
-        {
-            
-        }
-
-        IEnumerable<Reservation> reservations = hotel.GetReservations("Rémi");
-        
+            DataContext = new MainViewModel()
+        };
+        mainWindow.Show();
         base.OnStartup(e);
     }
 }

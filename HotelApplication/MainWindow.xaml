@@ -12,6 +12,6 @@
     FontSize="14"
     mc:Ignorable="d">
     <Grid MaxWidth="600" Margin="20">
-        <views:ReservationListView />
+        <views:ReservationListView DataContext="{Binding CurrentViewModel}" />
     </Grid>
 </Window>
