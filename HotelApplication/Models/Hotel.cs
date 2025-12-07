@@ -20,7 +20,7 @@ public class Hotel(string name)
     /// </summary>
     /// <param name="username">Unused parameter</param>
     /// <returns>All reservations in the hotel</returns>
-    public IEnumerable<Reservation> GetReservationsForUser(string username)
+    public IEnumerable<Reservation> GetReservations(string username)
         => _reservationBook.GetReservations();
 
     /// <summary>

@@ -12,6 +12,6 @@
     FontSize="14"
     mc:Ignorable="d">
     <Grid MaxWidth="600" Margin="20">
-        <views:AddReservationView />
+        <views:ReservationListView />
     </Grid>
 </Window>

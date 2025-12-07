@@ -34,7 +34,7 @@ public partial class App : Application
             
         }
 
-        IEnumerable<Reservation> reservations = hotel.GetReservationsForUser("Rémi");
+        IEnumerable<Reservation> reservations = hotel.GetReservations("Rémi");
         
         base.OnStartup(e);
     }
