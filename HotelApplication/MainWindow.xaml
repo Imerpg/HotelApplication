@@ -6,12 +6,22 @@
     xmlns:local="clr-namespace:HotelApplication"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:views="clr-namespace:HotelApplication.Views"
+    xmlns:vms="clr-namespace:HotelApplication.ViewModels"
     Title="MainWindow"
     Width="800"
     Height="450"
     FontSize="14"
     mc:Ignorable="d">
     <Grid MaxWidth="600" Margin="20">
-        <views:ReservationListView DataContext="{Binding CurrentViewModel}" />
+        <Grid.Resources>
+            <DataTemplate DataType="{x:Type vms:AddReservationViewModel}">
+                <views:AddReservationView />
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type vms:ReservationListViewModel}">
+                <views:ReservationListView />
+            </DataTemplate>
+        </Grid.Resources>
+
+        <ContentControl Content="{Binding CurrentViewModel}" />
     </Grid>
 </Window>

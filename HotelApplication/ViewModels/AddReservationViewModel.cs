@@ -1,4 +1,8 @@
 ﻿using System.Windows.Input;
+using HotelApplication.Commands;
+using HotelApplication.Models;
+using HotelApplication.Services;
+using HotelApplication.Stores;
 
 namespace HotelApplication.ViewModels;
 
@@ -26,18 +30,18 @@ public class AddReservationViewModel : ViewModelBase
         }
     }
 
-    private int _roomNumber;    
-    public int RoomNumber
+    private int _roomNo;    
+    public int RoomNo
     {
-        get => _roomNumber;
+        get => _roomNo;
         set
         {
-            _roomNumber = value;
-            OnPropertyChanged(nameof(RoomNumber));
+            _roomNo = value;
+            OnPropertyChanged(nameof(RoomNo));
         }
     }
 
-    private DateTime _startDate;
+    private DateTime _startDate = DateTime.Now;
     public DateTime StartDate
     {
         get => _startDate;
@@ -48,7 +52,7 @@ public class AddReservationViewModel : ViewModelBase
         }
     }
     
-    private DateTime _endDate;
+    private DateTime _endDate =  DateTime.Now;
     public DateTime EndDate
     {
         get => _endDate;
@@ -62,9 +66,10 @@ public class AddReservationViewModel : ViewModelBase
     public ICommand SubmitCommand { get; }
     public ICommand CancelCommand { get; }
 
-    public AddReservationViewModel()
+    public AddReservationViewModel(Hotel hotel, NavigationService reservationViewNavigationService)
     {
-        
+        SubmitCommand = new AddReservationCommand(this, hotel, reservationViewNavigationService);
+        CancelCommand = new NavigateCommand(reservationViewNavigationService);
     }
 
 }

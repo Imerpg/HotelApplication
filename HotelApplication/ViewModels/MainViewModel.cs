@@ -1,11 +1,22 @@
-﻿namespace HotelApplication.ViewModels;
+﻿using HotelApplication.Models;
+using HotelApplication.Stores;
+
+namespace HotelApplication.ViewModels;
 
 public class MainViewModel : ViewModelBase
 {
-    public ViewModelBase CurrentViewModel { get; set; }
+    private readonly NavigationStore _navigationStore;
+    
+    public ViewModelBase CurrentViewModel => _navigationStore.CurrentViewModel;
 
-    public MainViewModel()
+    public MainViewModel(NavigationStore navigationStore)
     {
-        CurrentViewModel = new ReservationListViewModel();
+        _navigationStore = navigationStore;
+        _navigationStore.CurrentViewModelChanged += OnCurrentViewModelChanged;
+    }
+
+    private void OnCurrentViewModelChanged()
+    {
+        OnPropertyChanged(nameof(CurrentViewModel));
     }
 }
