@@ -4,32 +4,52 @@ using HotelApplication.Exceptions;
 using HotelApplication.Models;
 using HotelApplication.Services;
 using HotelApplication.ViewModels;
-using HotelApplication.Views;
 
 namespace HotelApplication.Commands;
 
+/// <summary>
+/// Command responsible for creating and adding a reservation.
+/// Validates the ViewModel input, persists the reservation to the Hotel model,
+/// and triggers navigation upon success.
+/// </summary>
 public class AddReservationCommand : CommandBase
 {
     private readonly AddReservationViewModel _addReservationViewModel;
     private readonly Hotel _hotel;
     private readonly NavigationService _reservationViewNavigationService;
 
-    public AddReservationCommand(AddReservationViewModel addReservationViewModel, Hotel hotel, NavigationService reservationViewNavigationService)
+    /// <summary>
+    /// Initializes a new instance of the <see cref="AddReservationCommand"/> class.
+    /// Subscribes to ViewModel property changes to update command availability.
+    /// </summary>
+    public AddReservationCommand(
+        AddReservationViewModel addReservationViewModel,
+        Hotel hotel,
+        NavigationService reservationViewNavigationService)
     {
         _addReservationViewModel = addReservationViewModel;
         _hotel = hotel;
-
         _reservationViewNavigationService = reservationViewNavigationService;
-        _addReservationViewModel.PropertyChanged += OnViewModelPropertyChaged;
+
+        // Monitor ViewModel changes to determine if execution conditions have changed.
+        _addReservationViewModel.PropertyChanged += OnViewModelPropertyChanged;
     }
 
+    /// <summary>
+    /// Determines whether the command can execute.
+    /// Ensures that all required fields are valid.
+    /// </summary>
     public override bool CanExecute(object? parameter)
     {
-        return !string.IsNullOrEmpty(_addReservationViewModel.Username) 
+        return !string.IsNullOrWhiteSpace(_addReservationViewModel.Username)
                && _addReservationViewModel is { FloorNo: >= 0, RoomNo: >= 0 }
                && base.CanExecute(parameter);
     }
 
+    /// <summary>
+    /// Executes the command: creates a new reservation and saves it to the system.
+    /// Displays user feedback and handles potential reservation conflicts.
+    /// </summary>
     public override void Execute(object? parameter)
     {
         Reservation reservation = new Reservation(
@@ -42,20 +62,31 @@ public class AddReservationCommand : CommandBase
         try
         {
             _hotel.AddReservation(reservation);
-            MessageBox.Show("Successfully added reservation", 
-                "Succes", MessageBoxButton.OK, MessageBoxImage.Information);
-            
+
+            MessageBox.Show(
+                "Reservation successfully added.",
+                "Success",
+                MessageBoxButton.OK,
+                MessageBoxImage.Information);
+
+            // Navigate back to the reservations view.
             _reservationViewNavigationService.Navigate();
         }
-        catch (ReservationConflictException e)
+        catch (ReservationConflictException)
         {
-            MessageBox.Show("This Room is already taken.", 
-                "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            MessageBox.Show(
+                "This room is already reserved.",
+                "Error",
+                MessageBoxButton.OK,
+                MessageBoxImage.Error);
         }
-
     }
-    
-    private void OnViewModelPropertyChaged(object? sender, PropertyChangedEventArgs e)
+
+    /// <summary>
+    /// Handles ViewModel property changes affecting command availability.
+    /// When relevant fields change, triggers reevaluation of CanExecute.
+    /// </summary>
+    private void OnViewModelPropertyChanged(object? sender, PropertyChangedEventArgs e)
     {
         if (e.PropertyName == nameof(_addReservationViewModel.Username)
             || e.PropertyName == nameof(_addReservationViewModel.RoomNo)
@@ -64,5 +95,4 @@ public class AddReservationCommand : CommandBase
             OnCanExecuteChanged();
         }
     }
-    
 }

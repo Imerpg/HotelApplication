@@ -8,22 +8,32 @@
     d:DesignHeight="450"
     d:DesignWidth="800"
     mc:Ignorable="d">
+
+    <!--  Root Grid  -->
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
-            <RowDefinition Height="Auto" />
+            <!--  Header & Add Button  -->
+            <RowDefinition Height="*" />
+            <!--  ListView of reservations  -->
         </Grid.RowDefinitions>
 
+        <!--  Header + Add Reservation Button  -->
         <Grid Grid.Row="0">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*" />
+                <!--  Header takes all available space  -->
                 <ColumnDefinition Width="Auto" />
+                <!--  Button sizes itself to content  -->
             </Grid.ColumnDefinitions>
 
+            <!--  Header  -->
             <TextBlock
                 Grid.Column="0"
                 Style="{StaticResource Header}"
                 Text="View Reservations" />
+
+            <!--  Button to navigate to AddReservationView  -->
             <Button
                 Grid.Column="1"
                 Margin="10,0,0,0"
@@ -31,17 +41,23 @@
                 Content="Add Reservation" />
         </Grid>
 
+        <!--  Reservations List  -->
         <ListView
             Grid.Row="1"
             Margin="0,25,0,0"
             ItemsSource="{Binding Reservations}">
+
+            <!--  Ensure ListView items stretch to full width  -->
             <ListView.ItemContainerStyle>
                 <Style TargetType="ListViewItem">
                     <Setter Property="HorizontalContentAlignment" Value="Stretch" />
                 </Style>
             </ListView.ItemContainerStyle>
+
+            <!--  Define columns for reservation details  -->
             <ListView.View>
                 <GridView>
+                    <!--  Room Numbers Column  -->
                     <GridViewColumn Header="Room Numbers">
                         <GridViewColumn.CellTemplate>
                             <DataTemplate>
@@ -49,6 +65,8 @@
                             </DataTemplate>
                         </GridViewColumn.CellTemplate>
                     </GridViewColumn>
+
+                    <!--  Username Column  -->
                     <GridViewColumn Header="Username">
                         <GridViewColumn.CellTemplate>
                             <DataTemplate>
@@ -56,6 +74,8 @@
                             </DataTemplate>
                         </GridViewColumn.CellTemplate>
                     </GridViewColumn>
+
+                    <!--  Start Date Column  -->
                     <GridViewColumn Header="Start Date">
                         <GridViewColumn.CellTemplate>
                             <DataTemplate>
@@ -63,6 +83,8 @@
                             </DataTemplate>
                         </GridViewColumn.CellTemplate>
                     </GridViewColumn>
+
+                    <!--  End Date Column  -->
                     <GridViewColumn Header="End Date">
                         <GridViewColumn.CellTemplate>
                             <DataTemplate>

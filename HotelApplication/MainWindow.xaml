@@ -12,16 +12,25 @@
     Height="450"
     FontSize="14"
     mc:Ignorable="d">
+
+    <!--  Root Grid for layout  -->
     <Grid MaxWidth="600" Margin="20">
+
+        <!--  DataTemplates to associate ViewModels with Views  -->
         <Grid.Resources>
+            <!--  When the CurrentViewModel is AddReservationViewModel, display AddReservationView  -->
             <DataTemplate DataType="{x:Type vms:AddReservationViewModel}">
                 <views:AddReservationView />
             </DataTemplate>
+
+            <!--  When the CurrentViewModel is ReservationListViewModel, display ReservationListView  -->
             <DataTemplate DataType="{x:Type vms:ReservationListViewModel}">
                 <views:ReservationListView />
             </DataTemplate>
         </Grid.Resources>
 
+        <!--  ContentControl binds to CurrentViewModel in MainViewModel  -->
+        <!--  Automatically displays the correct view via DataTemplate  -->
         <ContentControl Content="{Binding CurrentViewModel}" />
     </Grid>
 </Window>

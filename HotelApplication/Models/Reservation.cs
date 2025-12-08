@@ -9,12 +9,12 @@
 /// <param name="room">The reserved room</param>
 /// <param name="checkIn">The start date of the stay</param>
 /// <param name="checkOut">The end date of the stay</param>
-public class Reservation(string username, Room room, DateTime checkIn, DateTime checkOut)
+public class Reservation(string? username, Room room, DateTime checkIn, DateTime checkOut)
 {
     /// <summary>
     /// Gets the username associated with the reservation.
     /// </summary>
-    public string Username { get; } = username;
+    public string? Username { get; } = username;
 
     /// <summary>
     /// Gets the check-in date of the reservation.
